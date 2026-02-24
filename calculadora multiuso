@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora Multiuso</title>
+</head>
+<body>
+  <h2>Calculadora Multiuso</h2>
+
+  <label for="selector">Selecciona el modo:</label>
+  <select id="selector" onchange="mostrarModo()">
+    <option value="">-- Elige una opción --</option>
+    <option value="triangulo">Área de un Triángulo</option>
+    <option value="esfera">Volumen de una Esfera</option>
+    <option value="conversion">Conversión de Pesos a Dólares</option>
+  </select>
+
+  <!-- Triángulo -->
+  <div id="triangulo" style="display:none;">
+    <button onclick="calcularTriangulo()">Calcular Área</button>
+  </div>
+
+  <!-- Esfera -->
+  <div id="esfera" style="display:none;">
+    <label>Radio:</label>
+    <input type="number" id="radioEsfera" step="0.01" min="0.01">
+    <button onclick="calcularEsfera()">Calcular Volumen</button>
+    <p id="resultadoEsfera"></p>
+  </div>
+
+  <!-- Conversión -->
+  <div id="conversion" style="display:none;">
+    <label>Pesos:</label>
+    <input type="number" id="pesos" step="0.01" min="0.01">
+    <label>Tipo de cambio:</label>
+    <input type="number" id="tipoCambio" step="0.01" min="0.01">
+    <button onclick="convertir()">Convertir</button>
+    <p id="resultadoConversion"></p>
+  </div>
+
+  <script>
+    function mostrarModo() {
+      document.getElementById("triangulo").style.display = "none";
+      document.getElementById("esfera").style.display = "none";
+      document.getElementById("conversion").style.display = "none";
+
+      let opcion = document.getElementById("selector").value;
+      if (opcion) {
+        document.getElementById(opcion).style.display = "block";
+      }
+    }
+
+    function validar(valor) {
+      // verificacion para saber si el numero es de maximo 2 decimales y mayor a 0
+      return /^\d+(\.\d{1,2})?$/.test(valor) && parseFloat(valor) > 0;
+    }
+
+    function calcularTriangulo() {
+      let base = prompt("Ingresa la base (>0, máx. 2 decimales):");
+      let altura = prompt("Ingresa la altura (>0, máx. 2 decimales):");
+
+      if (!validar(base) || !validar(altura)) {
+        alert("Error: valores inválidos.");
+        return;
+      }
+
+      let area = (parseFloat(base) * parseFloat(altura)) / 2;
+      alert("Área del triángulo: " + area.toFixed(2));
+    }
+
+    function calcularEsfera() {
+      let radio = document.getElementById("radioEsfera").value;
+      if (!validar(radio)) {
+        document.getElementById("resultadoEsfera").innerHTML = "Error: valor inválido.";
+        return;
+      }
+      let volumen = (4/3) * Math.PI * Math.pow(parseFloat(radio), 3);
+      document.getElementById("resultadoEsfera").innerHTML = "Volumen: " + volumen.toFixed(2);
+    }
+
+    function convertir() {
+      let pesos = document.getElementById("pesos").value;
+      let tipoCambio = document.getElementById("tipoCambio").value;
+
+      if (!validar(pesos) || !validar(tipoCambio)) {
+        document.getElementById("resultadoConversion").innerHTML = "Error: valores inválidos.";
+        return;
+      }
+
+      let dolares = parseFloat(pesos) / parseFloat(tipoCambio);
+      document.getElementById("resultadoConversion").innerHTML = "Dólares: $" + dolares.toFixed(2);
+    }
+  </script>
+</body>
+</html>
